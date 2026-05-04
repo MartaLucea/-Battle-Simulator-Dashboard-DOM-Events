@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Batalla – Fase 5</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="main.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>Simulador de Batalla</h1>
+
+    <section id="seccioFormulari">
+        <h2>Creador d'Heroi</h2>
+        <form id="formHeroi" novalidate>
+            <label for="nom">Nom de l'heroi</label>
+            <input type="text" id="nom" name="nom" placeholder="Ex: Aranëa" required>
+            <span id="errorNom" role="alert"></span>
+
+            <label for="classe">Classe</label>
+            <select id="classe" name="classe">
+                <option value="guerrer">Guerrer</option>
+                <option value="mag">Mag</option>
+                <option value="arquer">Arquer</option>
+            </select>
+
+            <label for="atac">Atac</label>
+            <input type="number" id="atac" name="atac" min="1" max="450" placeholder="1-450" required>
+            <span id="errorAtac" role="alert"></span>
+
+            <label for="defensa">Defensa</label>
+            <input type="number" id="defensa" name="defensa" min="1" max="350" placeholder="1-350" required>
+            <span id="errorDefensa" role="alert"></span>
+
+            <label for="vida">Vida</label>
+            <input type="number" id="vida" name="vida" min="1" max="450" placeholder="1-450" required>
+            <span id="errorVida" role="alert"></span>
+
+            <label for="mana">Mana</label>
+            <input type="number" id="mana" name="mana" min="1" max="150" placeholder="0-150">
+            <span id="errorMana" role="alert"></span>
+
+            <label for="agilitat">Agilitat</label>
+            <input type="number" id="agilitat" name="agilitat" min="1" max="150" placeholder="0-150">
+            <span id="errorAgilitat" role="alert"></span>
+
+            <span id="errorBoto" role="alert"></span>
+            <button type="submit">Crear Heroi i Iniciar Batalla</button>
+        </form>
+
+        <div id="botosSistema">
+            <button id="btnCarregarPartida">Carregar Partida</button>
+            <button id="btnEsborrarPartida">Esborrar Partida</button>
+        </div>
+
+        <button id="cambiarApariencia">Cambiar apariencia</button>
+    </section>
+
+    <section id="seccioBatalla" style="display:none">
+
+        <div id="panellHeroi">
+            <h2 id="heroiNom"></h2>
+            <p id="heroiVida"></p>
+            <div class="barra-contenidor">
+                <div id="heroiBarraVida" class="barra-vida"></div>
+            </div>
+            <div>
+                <p id="heroiAtac"></p>
+                <p id="heroiDefensa"></p>
+                <p id="heroiMana" style="display:none"></p>
+                <p id="heroiOr"></p>
+            </div>
+
+            <button id="btnAtacar">Atacar</button>
+            <button id="btnPocion" disabled>Beure Poció (2)</button>
+
+            <div id="botosBatalla">
+                <button id="btnGuardarPartida">Guardar Partida</button>
+                <button id="btnEsborrarPartidaBatalla">Esborrar i Reiniciar</button>
+            </div>
+        </div>
+
+        <div id="mercat"></div>
+        <div id="inventari-heroi"></div>
+
+        <section id="seccioHorda">
+            <h2>L'Horda</h2>
+            <div id="horda-container"></div>
+        </section>
+
+    </section>
+
+    <div id="overlayFinal" style="display:none">
+        <p id="missatgeFinal"></p>
+    </div>
+    <div id="registre-combat"></div>
+
+</main>
+</body>
+</html>

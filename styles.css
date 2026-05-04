@@ -1,0 +1,215 @@
+.viva {
+    border-color: green;
+    color: green;
+}
+
+.critica {
+    border-color: red;
+    color: red;
+    animation: parpadeja 0.8s ease-in-out infinite;
+}
+
+@keyframes parpadeja {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.2; }
+}
+
+.mort {
+    opacity: 0.35;
+    filter: grayscale(1);
+    color: gray;
+    border-color: #ccc;
+}
+
+body {
+    font-family: sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+h1 { text-align: center; }
+h2 { margin-top: 1.5rem; }
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 320px;
+}
+
+span[role="alert"] {
+    color: red;
+    font-size: 0.8rem;
+    min-height: 1em;
+}
+
+
+#seccioBatalla {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+#panellHeroi {
+    border: 2px solid #555;
+    border-radius: 6px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#panellHeroi.perill {
+    border-color: red;
+    animation: parpadeja 1.2s ease-in-out infinite;
+}
+
+.barra-contenidor {
+    background: #ddd;
+    border-radius: 4px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.barra-vida {
+    height: 100%;
+    background: green;
+    transition: width 0.3s ease;
+}
+
+button {
+    padding: 8px 14px;
+    cursor: pointer;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#btnAtacar { background: #c8a84b; font-weight: bold; }
+#btnPocion { background: #6dbf87; }
+
+#botosSistema {
+    display: flex;
+    gap: 8px;
+    margin-top: 1rem;
+    max-width: 320px;
+    flex-wrap: wrap;
+}
+
+#botosBatalla {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 0.5rem;
+    border-top: 1px solid #ddd;
+    padding-top: 0.5rem;
+}
+
+#btnGuardarPartida {
+    background: #4a90d9;
+    color: white;
+    border-color: #2f6ea8;
+    font-weight: bold;
+}
+
+#btnGuardarPartida:hover { background: #2f6ea8; }
+
+#btnCarregarPartida {
+    background: #7cb87c;
+    color: white;
+    border-color: #4a8a4a;
+    font-weight: bold;
+}
+
+#btnCarregarPartida:hover { background: #4a8a4a; }
+
+#btnEsborrarPartida,
+#btnEsborrarPartidaBatalla {
+    background: #d94a4a;
+    color: white;
+    border-color: #a83030;
+    font-weight: bold;
+}
+
+#btnEsborrarPartida:hover,
+#btnEsborrarPartidaBatalla:hover { background: #a83030; }
+
+#horda-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.enemic {
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    padding: 10px;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+}
+
+.enemic-titol { font-weight: bold; }
+.enemic-stats  { font-size: 0.8rem; color: #555; }
+
+#overlayFinal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.missatge-final {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 12px;
+}
+
+.missatge-final.victòria {
+    background: #fff8dc;
+    color: goldenrod;
+    border: 3px solid goldenrod;
+}
+
+.missatge-final.derrota {
+    background: #2a0000;
+    color: red;
+    border: 3px solid red;
+}
+
+#mana,
+label[for="mana"],
+#errorMana {
+    display: none;
+}
+
+#agilitat,
+label[for="agilitat"],
+#errorAgilitat {
+    display: none;
+}
+
+#mercat{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.registre-blau    { color: blue }
+.registre-verd    { color: green }
+.registre-vermell { color: red }
